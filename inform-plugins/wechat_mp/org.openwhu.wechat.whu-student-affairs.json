@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-student-affairs",
+  "version": "1.0.0",
+  "name": "武汉大学学生工作部",
+  "description": "武汉大学学生工作部，学工通知、评奖评优与资助信息。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzI0MjEwNDgwMA==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "官方"
+  ],
+  "icon": "school"
+}

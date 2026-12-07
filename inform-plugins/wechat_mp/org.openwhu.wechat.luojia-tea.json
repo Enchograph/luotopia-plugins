@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.luojia-tea",
+  "version": "1.0.0",
+  "name": "珞珈观茶",
+  "description": "武汉大学茶艺协会新账号，茶文化、茶事活动与赛事信息。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "Mzk0MDIyMjkyOA==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

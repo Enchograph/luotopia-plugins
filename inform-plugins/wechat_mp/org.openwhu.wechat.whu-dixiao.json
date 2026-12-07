@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-dixiao",
+  "version": "1.0.0",
+  "name": "武大笛箫",
+  "description": "武汉大学笛箫协会，音乐会、沙龙与民乐活动。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MjM5OTQ5NzA1OQ==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

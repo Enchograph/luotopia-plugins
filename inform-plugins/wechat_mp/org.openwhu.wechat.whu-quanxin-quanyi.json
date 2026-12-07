@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-quanxin-quanyi",
+  "version": "1.0.0",
+  "name": "武汉大学全心权益",
+  "description": "武汉大学学生会权益部，权益备忘、校园生活与新生贴士。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MjM5OTA0MDgwMA==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "官方"
+  ],
+  "icon": "school"
+}

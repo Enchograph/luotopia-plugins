@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.kangteng-practice-center",
+  "version": "1.0.0",
+  "name": "康腾实践中心",
+  "description": "武汉大学经济与管理学院康腾实践中心，商业案例分析大赛与实践活动。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MjM5NDM2OTEyOQ==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

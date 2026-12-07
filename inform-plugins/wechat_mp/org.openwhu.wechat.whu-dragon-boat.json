@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-dragon-boat",
+  "version": "1.0.0",
+  "name": "武大龙舟",
+  "description": "武汉大学龙舟协会，龙舟赛事、训练与招新。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzA3MTg0NTE5Nw==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

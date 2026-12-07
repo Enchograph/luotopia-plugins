@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-astronomy",
+  "version": "1.0.0",
+  "name": "武大天协",
+  "description": "武汉大学天文爱好者协会，路边天文、观星与天文科普。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "Mzk4NDgzOTExNA==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

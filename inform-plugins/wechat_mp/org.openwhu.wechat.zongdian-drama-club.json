@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.zongdian-drama-club",
+  "version": "1.0.0",
+  "name": "踪点戏剧社",
+  "description": "武汉大学踪点戏剧社，年度大戏、迎新场与戏剧活动。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MjM5MDY3Nzk5NA==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

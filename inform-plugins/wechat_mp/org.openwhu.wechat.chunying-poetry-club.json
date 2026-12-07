@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.chunying-poetry-club",
+  "version": "1.0.0",
+  "name": "春英诗社",
+  "description": "武汉大学春英诗社，评诗会、诗词讲座与雅集活动。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzA5Mjk3NTUzNQ==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

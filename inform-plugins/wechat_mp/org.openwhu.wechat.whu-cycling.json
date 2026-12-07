@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-cycling",
+  "version": "1.0.0",
+  "name": "武汉大学自行车协会",
+  "description": "武汉大学自行车协会，骑行活动、赛事与单车维修。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MjM5ODEzOTQ4MA==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

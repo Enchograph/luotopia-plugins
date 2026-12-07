@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-undergraduate-college",
+  "version": "1.0.0",
+  "name": "武汉大学本科生院",
+  "description": "武汉大学本科生院，选课、考试、培养方案与招生通知。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "Mzk0MzM4Nzc0OA==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "官方"
+  ],
+  "icon": "school"
+}

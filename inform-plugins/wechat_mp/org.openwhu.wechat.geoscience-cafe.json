@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.geoscience-cafe",
+  "version": "1.0.0",
+  "name": "GeoScience Café",
+  "description": "GeoScience Café 学术讲座、沙龙与活动通知。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzAwNzA1NjM1Nw==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

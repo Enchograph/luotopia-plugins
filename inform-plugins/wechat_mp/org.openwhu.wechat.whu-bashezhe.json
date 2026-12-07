@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-bashezhe",
+  "version": "1.0.0",
+  "name": "WHU跋涉者",
+  "description": "武汉大学跋涉者户外徒步社团，徒步、露营与户外活动。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzA3Njk2NzMzMg==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

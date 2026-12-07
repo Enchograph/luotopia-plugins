@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-official",
+  "version": "1.0.0",
+  "name": "武汉大学",
+  "description": "武汉大学官方微信公众号，发布全校新闻、政策与活动信息。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzA5MjM3MzUxMA==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "官方"
+  ],
+  "icon": "school"
+}

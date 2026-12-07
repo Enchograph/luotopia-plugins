@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-xuandiao",
+  "version": "1.0.0",
+  "name": "武大选调",
+  "description": "武汉大学选调生发展研究会，选调政策、宣讲与培训信息。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzI1MTc0NTA2MQ==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

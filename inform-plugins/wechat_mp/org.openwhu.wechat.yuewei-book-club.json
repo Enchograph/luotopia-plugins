@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.yuewei-book-club",
+  "version": "1.0.0",
+  "name": "阅微书社",
+  "description": "武汉大学阅微书社，真人图书馆、阅微讲堂与读书活动。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzA4ODA2NjQ2Nw==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "社团"
+  ],
+  "icon": "school"
+}

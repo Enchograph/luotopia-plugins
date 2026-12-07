@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-club-center",
+  "version": "1.0.0",
+  "name": "武汉大学社团中心",
+  "description": "武汉大学学生社团指导中心，百团大战、社团文化节与十佳评选。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzIyNzAxNzk1OQ==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "官方"
+  ],
+  "icon": "school"
+}

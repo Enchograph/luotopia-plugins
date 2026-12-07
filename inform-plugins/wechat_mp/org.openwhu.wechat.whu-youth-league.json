@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-youth-league",
+  "version": "1.0.0",
+  "name": "青春珞珈",
+  "description": "共青团武汉大学委员会官方公众号，团学、志愿与实践活动。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "MzAxNDEyNTc0Ng==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "官方"
+  ],
+  "icon": "school"
+}

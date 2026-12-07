@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.wechat.whu-graduate-union",
+  "version": "1.0.0",
+  "name": "武汉大学研究生会",
+  "description": "武汉大学研究生会，研究生活动、学术与就业信息。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "wechat_mp",
+  "externalId": "Mzg4MTA1MjkxMQ==",
+  "fetchIntervalMinutes": 60,
+  "tags": [
+    "武大",
+    "官方"
+  ],
+  "icon": "school"
+}
