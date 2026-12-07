@@ -26,7 +26,7 @@
 | 踪点戏剧社 | `MjM5MDY3Nzk5NA==` | 已核验 |
 | 武大笛箫 | `MjM5OTQ5NzA1OQ==` | 待核验 |
 | 珞珈观茶 | `Mzk0MDIyMjkyOA==` | 待核验 |
-| 武大天协 | `Mzk4NDgzOTExNA==` | 待核验 |
+| 武大天协 | `MzU4NDgzOTExNA==` | 待核验 |
 | 武大龙舟 | `MzA3MTg0NTE5Nw==` | 已核验 |
 | 武汉大学自行车协会 | `MjM5ODEzOTQ4MA==` | 待核验 |
 | WHU跋涉者 | `MzA3Njk2NzMzMg==` | 已核验 |
