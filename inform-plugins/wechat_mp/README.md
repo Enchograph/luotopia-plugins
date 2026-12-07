@@ -33,15 +33,3 @@
 
 “待核验”表示 `__biz` 是从公开文章 URL 反查的候选值，需要在微信客户端或 MPider/商业 API 中按账号名确认；确认后直接改对应 JSON 的 `externalId`。
 
-## 取最近 10 篇链接
-
-```bash
-export JUSTONEAPI_TOKEN=<token>
-python inform-plugins/wechat_mp/fetch_latest.py
-```
-
-- 默认读取同目录 22 个 `org.openwhu.wechat.*.json`。
-- 每个号按名称搜索账号 → 拿 `ghid` → 调历史文章 V2 → 取最近 10 篇。
-- 输出 `latest_links.json` 和 `latest_links.csv`。
-- 只跑一个号：`--only 武大选调`。
-- `biz_match=false` 表示搜索结果的 `biz` 与 JSON 的 `externalId` 不一致，需要核验后修正 JSON。
