@@ -19,7 +19,7 @@ Luotopia App 通过 GitHub 的 Git Tree API 读取当前分支，按 `function-p
 
 ## 信息源定义（inform-plugins）
 
-`inform-plugins/` 存放社区信息源定义：一个 JSON 一个源，文件名等于 `id`。服务端定时同步、
+`inform-plugins/` 存放社区信息源定义：按 `<platform>/` 分渠道，一个 JSON 一个源，文件名等于 `id`。服务端定时同步、
 校验，并把不同平台的内容统一成 RSS 型 Feed/Item 供客户端查询。字段、平台与校验规则见
 [`inform-plugins/README.md`](inform-plugins/README.md)。
 
@@ -32,6 +32,8 @@ Luotopia App 通过 GitHub 的 Git Tree API 读取当前分支，按 `function-p
 ## 约定
 
 - 目录名必须等于 `manifest.json` 里的 `id`；`id` 必须是小写、以点或连字符分段的标识。
+- `function-plugins/published.json` 是唯一的分发开关：`plugins` 里 `false` 的插件视为仓库中不存在
+  （App 插件广场不展示、不提供更新）；未列出的 `id` 默认视为发布。
 - 版本使用 `major.minor.patch`；App 通过比较 `manifest.json` 的 `version` 判断更新。
 - `luotopia.*` 是 App 内置保留 ID，外部仓库不能使用。
 - 每个插件目录只允许 `manifest.json`、`main.js`、`LICENSE.txt`、`README.md`、`CHANGELOG.md`。

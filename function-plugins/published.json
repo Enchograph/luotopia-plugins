@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "plugins": {
+    "org.example.school-timetable": true,
+    "org.example.study-time": true,
+    "org.openwhu.campus-ledger": true,
+    "org.openwhu.homework-list": true,
+    "org.openwhu.meal-picker": true,
+    "org.openwhu.timetable-free-time": true
+  }
+}

@@ -11,6 +11,23 @@
   CHANGELOG.md    版本记录（可选）
 ```
 
+## 分发开关 published.json
+
+`published.json` 位于本目录根部，标明每个插件是否分发（App 插件广场是否展示）：
+
+```json
+{
+  "schema": 1,
+  "plugins": {
+    "org.example.hello": true,
+    "org.example.demo": false
+  }
+}
+```
+
+为 `false` 的插件视为在仓库中不存在：App 不展示、不提供更新；已安装的副本不受影响。
+未列出的 `id` 默认视为发布。`python tools/validate.py` 会校验该文件。
+
 ## manifest.json 最小示例
 
 ```json
