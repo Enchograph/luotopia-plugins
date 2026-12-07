@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.xiaohongshu.whu-long-run-club",
+  "version": "1.0.0",
+  "name": "武汉大学长跑协会",
+  "description": "武汉大学长跑协会，跑步活动、训练与赛事记录。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "xiaohongshu",
+  "externalId": "645f3c530000000029012132",
+  "fetchIntervalMinutes": 10080,
+  "tags": [
+    "武大",
+    "社团",
+    "跑步"
+  ],
+  "websiteUrl": "https://www.xiaohongshu.com/user/profile/645f3c530000000029012132",
+  "icon": "xiaohongshu"
+}

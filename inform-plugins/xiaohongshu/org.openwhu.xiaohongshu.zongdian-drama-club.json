@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.xiaohongshu.zongdian-drama-club",
+  "version": "1.0.0",
+  "name": "踪点戏剧社",
+  "description": "武汉大学踪点戏剧社，年度大戏、迎新场与戏剧活动。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "xiaohongshu",
+  "externalId": "64c92efc000000000e026820",
+  "fetchIntervalMinutes": 10080,
+  "tags": [
+    "武大",
+    "社团",
+    "戏剧"
+  ],
+  "websiteUrl": "https://www.xiaohongshu.com/user/profile/64c92efc000000000e026820",
+  "icon": "xiaohongshu"
+}

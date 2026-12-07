@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.xiaohongshu.whu-haiyan-choir",
+  "version": "1.0.0",
+  "name": "武汉大学海燕合唱团",
+  "description": "武汉大学海燕合唱团，排练、演出与招新信息。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "xiaohongshu",
+  "externalId": "64c505d5000000000b00877c",
+  "fetchIntervalMinutes": 10080,
+  "tags": [
+    "武大",
+    "社团",
+    "合唱"
+  ],
+  "websiteUrl": "https://www.xiaohongshu.com/user/profile/64c505d5000000000b00877c",
+  "icon": "xiaohongshu"
+}

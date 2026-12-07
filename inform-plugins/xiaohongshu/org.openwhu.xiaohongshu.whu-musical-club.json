@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.xiaohongshu.whu-musical-club",
+  "version": "1.0.0",
+  "name": "武汉大学音乐剧社",
+  "description": "武汉大学音乐剧社，音乐剧演出、排练与招新。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "xiaohongshu",
+  "externalId": "667abaa30000000007005fc9",
+  "fetchIntervalMinutes": 10080,
+  "tags": [
+    "武大",
+    "社团",
+    "音乐剧"
+  ],
+  "websiteUrl": "https://www.xiaohongshu.com/user/profile/667abaa30000000007005fc9",
+  "icon": "xiaohongshu"
+}

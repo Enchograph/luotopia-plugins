@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.xiaohongshu.whu-anime-club",
+  "version": "1.0.0",
+  "name": "武汉大学动漫协会",
+  "description": "武汉大学动漫协会，动漫活动、同好交流与校园展演。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "xiaohongshu",
+  "externalId": "65ddd78e000000000b030ad5",
+  "fetchIntervalMinutes": 10080,
+  "tags": [
+    "武大",
+    "社团",
+    "动漫"
+  ],
+  "websiteUrl": "https://www.xiaohongshu.com/user/profile/65ddd78e000000000b030ad5",
+  "icon": "xiaohongshu"
+}

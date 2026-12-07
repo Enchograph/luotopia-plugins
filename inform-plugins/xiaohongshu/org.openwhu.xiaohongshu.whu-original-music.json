@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.xiaohongshu.whu-original-music",
+  "version": "1.0.0",
+  "name": "武汉大学原创音乐协会",
+  "description": "武汉大学原创音乐协会，原创音乐、演出与招新。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "xiaohongshu",
+  "externalId": "680a2c4a000000000e02cfed",
+  "fetchIntervalMinutes": 10080,
+  "tags": [
+    "武大",
+    "社团",
+    "音乐"
+  ],
+  "websiteUrl": "https://www.xiaohongshu.com/user/profile/680a2c4a000000000e02cfed",
+  "icon": "xiaohongshu"
+}

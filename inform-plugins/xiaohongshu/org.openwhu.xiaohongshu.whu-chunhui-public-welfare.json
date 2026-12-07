@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.xiaohongshu.whu-chunhui-public-welfare",
+  "version": "1.0.0",
+  "name": "武汉大学春晖公益中心",
+  "description": "武汉大学春晖公益中心，公益项目、支教与志愿活动。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "xiaohongshu",
+  "externalId": "66a1f161000000000b03177c",
+  "fetchIntervalMinutes": 10080,
+  "tags": [
+    "武大",
+    "社团",
+    "公益"
+  ],
+  "websiteUrl": "https://www.xiaohongshu.com/user/profile/66a1f161000000000b03177c",
+  "icon": "xiaohongshu"
+}

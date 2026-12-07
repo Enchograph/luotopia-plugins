@@ -12,6 +12,8 @@ inform-plugins/
   whu_news/
     org.openwhu.whu-news.json
     org.openwhu.whu-news-headlines.json
+  xiaohongshu/
+    org.openwhu.xiaohongshu.whu-graduate-union.json
 ```
 
 一级子目录表示渠道，目录名必须等于 JSON 里的 `platform`。
@@ -45,8 +47,8 @@ inform-plugins/
 | `description` | 否 | 简介 |
 | `author` | 是 | 作者或维护者 |
 | `license` | 是 | 许可证 |
-| `platform` | 是 | 当前支持 `wechat_mp`、`rss`、`whu_news`；`weibo`、`xiaohongshu` 预留 |
-| `externalId` | 是 | `wechat_mp` 填公众号 `__biz`；`rss` 填 RSS/Atom 地址；`whu_news` 填 `news.whu.edu.cn` 栏目地址 |
+| `platform` | 是 | 当前支持 `wechat_mp`、`rss`、`whu_news`、`xiaohongshu`；`weibo` 预留 |
+| `externalId` | 是 | `wechat_mp` 填公众号 `__biz`；`rss` 填 RSS/Atom 地址；`whu_news` 填 `news.whu.edu.cn` 栏目地址；`xiaohongshu` 填小红书用户 ID 或主页地址 |
 | `strategy` | 否 | 省略时按平台默认：`wechat_mp` → `archive`，`rss` → `rss`，`whu_news` → `whu_news` |
 | `fetchIntervalMinutes` | 否 | 默认 `60`，范围 `15` 到 `10080` |
 | `tags` | 否 | 最多 10 个，每个不超过 32 字符 |

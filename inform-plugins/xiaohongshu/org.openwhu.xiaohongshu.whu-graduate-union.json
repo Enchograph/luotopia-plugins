@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.xiaohongshu.whu-graduate-union",
+  "version": "1.0.0",
+  "name": "武汉大学研究生会",
+  "description": "武汉大学研究生会，研究生活动、学术与就业信息。",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "xiaohongshu",
+  "externalId": "5d3c4e1b000000001002ae97",
+  "fetchIntervalMinutes": 10080,
+  "tags": [
+    "武大",
+    "官方",
+    "小红书"
+  ],
+  "websiteUrl": "https://www.xiaohongshu.com/user/profile/5d3c4e1b000000001002ae97",
+  "icon": "xiaohongshu"
+}
