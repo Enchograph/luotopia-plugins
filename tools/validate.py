@@ -28,6 +28,7 @@ ICONS = {
 }
 COLORS = {"sky", "blue", "green", "amber", "purple", "pink", "slate"}
 PERMISSIONS = {"storage.self", "network.https", "schoolTimetable.read"}
+MODERN_PERMISSIONS = PERMISSIONS | {"location.read"}
 SLOTS = {"campusCard"}
 FILES = {"manifest.json", "main.js", "LICENSE.txt", "README.md", "CHANGELOG.md"}
 LIMITS = {"manifest.json": 64 * 1024, "main.js": 2 * 1024 * 1024, "LICENSE.txt": 1024 * 1024}
@@ -126,7 +127,14 @@ def validate_manifest(manifest: dict, folder: str) -> None:
         "views", "contributions", "config",
     }
     require(set(manifest) == allowed, "manifest fields must be exactly " + ", ".join(sorted(allowed)))
-    require(manifest["schemaVersion"] == 1 and manifest["apiVersion"] == 1, "unsupported schema/api version")
+    api_version = manifest["apiVersion"]
+    require(
+        type(manifest["schemaVersion"]) is int
+        and manifest["schemaVersion"] == 1
+        and type(api_version) is int
+        and api_version in (1, 2),
+        "unsupported schema/api version",
+    )
     plugin_id = text(manifest["id"], 96, "id")
     require(ID_RE.fullmatch(plugin_id) is not None, "id format invalid")
     require(not plugin_id.startswith("luotopia."), "luotopia.* IDs are reserved for the app")
@@ -136,8 +144,13 @@ def validate_manifest(manifest: dict, folder: str) -> None:
     require(VERSION_RE.fullmatch(text(manifest["version"], 32, "version")) is not None, "version must be major.minor.patch")
     require(manifest["entry"] == "main.js", "entry must be main.js")
 
-    permissions = string_list(manifest["permissions"], 3, "permissions")
-    require(set(permissions) <= PERMISSIONS, "unsupported permission")
+    permissions = string_list(manifest["permissions"], 4, "permissions")
+    allowed_permissions = MODERN_PERMISSIONS if api_version >= 2 else PERMISSIONS
+    require(set(permissions) <= allowed_permissions, "unsupported permission")
+    require(
+        "location.read" not in permissions or api_version >= 2,
+        "location.read requires apiVersion 2",
+    )
     hosts = string_list(manifest["networkHosts"], 16, "networkHosts")
     require(not hosts or "network.https" in permissions, "networkHosts requires network.https")
     require(all(HOST_RE.fullmatch(host) is not None for host in hosts), "networkHosts must be exact domains")
