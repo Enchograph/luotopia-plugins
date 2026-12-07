@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.campus-ledger",
+  "name": "校园记账",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "entry": "main.js",
+  "description": "记录日常支出，按月查看分类明细和预算余额。账目仅保存在本机。",
+  "author": "Luotopia",
+  "license": "MIT",
+  "permissions": [
+    "storage.self"
+  ],
+  "networkHosts": [],
+  "views": [
+    "main"
+  ],
+  "contributions": [
+    {
+      "id": "ledger",
+      "slot": "campusCard",
+      "title": "校园记账",
+      "icon": "chart",
+      "viewId": "main",
+      "allowedViews": [
+        "main"
+      ],
+      "size": "small",
+      "color": "green"
+    }
+  ],
+  "config": [
+    {
+      "key": "budget",
+      "type": "number",
+      "label": "每月预算（元）",
+      "default": 1500,
+      "min": 0,
+      "max": 1000000
+    }
+  ]
+}

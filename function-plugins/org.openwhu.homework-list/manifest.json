@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.homework-list",
+  "name": "作业清单",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "entry": "main.js",
+  "description": "按课程记录作业和截止日期，按周查看待交作业。可手填课程，或从已导入的教务课表选择。",
+  "author": "Luotopia",
+  "license": "MIT",
+  "permissions": [
+    "storage.self",
+    "schoolTimetable.read"
+  ],
+  "networkHosts": [],
+  "views": [
+    "main"
+  ],
+  "contributions": [
+    {
+      "id": "homework",
+      "slot": "campusCard",
+      "title": "作业清单",
+      "icon": "list",
+      "viewId": "main",
+      "allowedViews": [
+        "main"
+      ],
+      "size": "small",
+      "color": "purple"
+    }
+  ],
+  "config": []
+}

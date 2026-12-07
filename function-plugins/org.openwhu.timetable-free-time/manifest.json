@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.timetable-free-time",
+  "name": "课表空档",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "entry": "main.js",
+  "description": "选择日期和所需分钟数，查看个人教务课表中足够长的连续空档。",
+  "author": "Luotopia",
+  "license": "MIT",
+  "permissions": [
+    "schoolTimetable.read"
+  ],
+  "networkHosts": [],
+  "views": [
+    "main"
+  ],
+  "contributions": [
+    {
+      "id": "free-time",
+      "slot": "campusCard",
+      "title": "课表空档",
+      "icon": "calendar",
+      "viewId": "main",
+      "allowedViews": [
+        "main"
+      ],
+      "size": "small",
+      "color": "sky"
+    }
+  ],
+  "config": []
+}
