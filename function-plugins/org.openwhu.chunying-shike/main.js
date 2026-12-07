@@ -64,6 +64,15 @@ function homePage() {
   const total = SESSIONS.reduce((sum, session) => sum + session.works.length, 0);
   const comments = SESSIONS.reduce((sum, session) => sum + commentedCount(session), 0);
   const last = latestSession();
+  const items = SESSIONS.slice().reverse().map((session) => ({
+    id: session.id,
+    title: session.label + (session.note ? " · " + session.note : ""),
+    subtitle: session.works.length + " 首",
+    meta: commentedCount(session) + " 条点评",
+    keywords: session.works.map((work) => work.title + " " + work.author).join(" "),
+    facets: { year: session.id.slice(0, 4) },
+    actionId: "openSession",
+  }));
   const nodes = [
     {
       type: "text",
@@ -80,64 +89,43 @@ function homePage() {
         "最近一期：" + last.label + (last.note ? " · " + last.note : "") +
         "，共 " + last.works.length + " 首。",
     },
-    { type: "button", id: "browse", label: "浏览社课", actionId: "browse", style: "primary" },
-    { type: "button", id: "compose", label: "起草投稿", actionId: "compose" },
+    { type: "button", id: "compose", label: "起草投稿", actionId: "compose", style: "primary" },
     { type: "button", id: "drafts", label: "我的草稿", actionId: "drafts" },
     {
-      type: "text",
-      id: "tip",
-      tone: "muted",
-      text: "投稿草稿只保存在本机；生成投稿文本后长按复制，发到社课群即可。",
+      type: "catalog",
+      id: "sessions",
+      searchPlaceholder: "搜索日期、作者或篇目",
+      emptyText: "没有匹配的社课",
+      items,
+      filters: [
+        {
+          id: "year",
+          label: "年份",
+          multi: true,
+          options: [
+            { value: "2026", label: "2026" },
+            { value: "2025", label: "2025" },
+          ],
+        },
+      ],
     },
   ];
   return { state: null, view: { title: "春英诗社社课", nodes } };
 }
 
-function browsePage() {
-  const items = SESSIONS.slice().reverse().map((session) => ({
-    id: session.id,
-    title: session.label + (session.note ? " · " + session.note : ""),
-    subtitle: session.works.length + " 首",
-    meta: commentedCount(session) + " 条点评",
-    keywords: session.works.map((work) => work.title + " " + work.author).join(" "),
-    facets: { year: session.id.slice(0, 4) },
-    actionId: "openSession",
-  }));
-  return {
-    state: null,
-    view: {
-      title: "社课历期",
-      nodes: [
-        {
-          type: "catalog",
-          id: "sessions",
-          searchPlaceholder: "搜索日期、作者或篇目",
-          emptyText: "没有匹配的社课",
-          items,
-          filters: [
-            {
-              id: "year",
-              label: "年份",
-              multi: true,
-              options: [
-                { value: "2026", label: "2026" },
-                { value: "2025", label: "2025" },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-  };
-}
-
-/** @param {Session} session */
-function sessionPage(session) {
+/**
+ * 作品详情在当前页内联展示：宿主的 openView 每次都会新建一个运行实例，
+ * 页面层级过深会触发运行实例上限。
+ * @param {Session} session
+ * @param {number} selectedNo
+ */
+function sessionPage(session, selectedNo) {
   const authors = [];
   for (const work of session.works) {
     const name = work.author || "佚名";
     if (!authors.includes(name)) authors.push(name);
   }
+  const selected = selectedNo > 0 ? workByNo(session, selectedNo) : null;
   const items = session.works.map((work) => ({
     id: String(work.no),
     title: work.title,
@@ -145,7 +133,7 @@ function sessionPage(session) {
     meta: work.comments ? "点评" : "",
     keywords: work.body + " " + work.comments,
     facets: { author: work.author || "佚名", comment: work.comments ? "yes" : "no" },
-    actionId: "openWork",
+    actionId: "selectWork",
   }));
   const nodes = [
     {
@@ -154,7 +142,8 @@ function sessionPage(session) {
       tone: "muted",
       text:
         session.label + (session.note ? " · " + session.note : "") + "，共 " +
-        session.works.length + " 首，其中 " + commentedCount(session) + " 首有点评。",
+        session.works.length + " 首，其中 " + commentedCount(session) + " 首有点评。" +
+        (selected ? "正在看第 " + selected.no + " 首。" : "点篇目查看全文。"),
     },
     {
       type: "catalog",
@@ -180,36 +169,27 @@ function sessionPage(session) {
         },
       ],
     },
-    { type: "button", id: "composeHere", label: "投稿到这一期", actionId: "composeHere" },
   ];
-  return {
-    state: { sessionId: session.id },
-    view: { title: session.label, nodes },
-  };
-}
-
-/** @param {Session} session @param {Work} work */
-function workPage(session, work) {
-  const nodes = [
-    { type: "text", id: "title", text: work.title },
-    {
+  if (selected) {
+    nodes.push({ type: "text", id: "detailTitle", text: selected.title });
+    nodes.push({
       type: "text",
-      id: "author",
+      id: "detailAuthor",
       tone: "muted",
-      text: (work.author || "佚名") + " · " + session.label + (session.note ? " · " + session.note : ""),
-    },
-    { type: "text", id: "body", text: work.body },
-  ];
-  if (work.comments) {
-    nodes.push({ type: "text", id: "commentLabel", tone: "muted", text: "点评" });
-    nodes.push({ type: "text", id: "comments", text: work.comments });
-  } else {
-    nodes.push({ type: "text", id: "noComment", tone: "muted", text: "这一首没有留下点评。" });
+      text: (selected.author || "佚名") + " · " + session.label + (session.note ? " · " + session.note : ""),
+    });
+    nodes.push({ type: "text", id: "detailBody", text: selected.body });
+    if (selected.comments) {
+      nodes.push({ type: "text", id: "detailCommentLabel", tone: "muted", text: "点评" });
+      nodes.push({ type: "text", id: "detailComments", text: selected.comments });
+    } else {
+      nodes.push({ type: "text", id: "detailNoComment", tone: "muted", text: "这一首没有留下点评。" });
+    }
   }
-  nodes.push({ type: "button", id: "compose", label: "我也写一首", actionId: "composeHere" });
+  nodes.push({ type: "button", id: "composeHere", label: "投稿到这一期", actionId: "composeHere" });
   return {
-    state: { sessionId: session.id, no: work.no },
-    view: { title: work.title, nodes },
+    state: { sessionId: session.id, selectedNo: selected ? selected.no : 0 },
+    view: { title: session.label, nodes },
   };
 }
 
@@ -397,18 +377,10 @@ globalThis.luotopiaPlugin = {
     switch (context.viewId) {
       case "home":
         return homePage();
-      case "browse":
-        return browsePage();
       case "session": {
         const session = sessionById(String(state.sessionId || ""));
         if (!session) return homePage();
-        return sessionPage(session);
-      }
-      case "work": {
-        const session = sessionById(String(state.sessionId || ""));
-        const work = session ? workByNo(session, Number(state.no)) : null;
-        if (!session || !work) return homePage();
-        return workPage(session, work);
+        return sessionPage(session, Number(state.selectedNo) || 0);
       }
       case "compose":
         return composeFromState(context, String(state.sessionId || ""), state);
@@ -423,35 +395,27 @@ globalThis.luotopiaPlugin = {
     const state = request.state || {};
     switch (context.viewId) {
       case "home":
-        if (request.actionId === "browse") await context.host.openView("browse");
-        else if (request.actionId === "compose") await context.host.openView("compose", {});
-        else if (request.actionId === "drafts") await context.host.openView("drafts");
-        else throw new Error("INVALID_INPUT");
-        return homePage();
-      case "browse":
-        if (request.actionId !== "openSession") throw new Error("INVALID_INPUT");
-        await context.host.openView("session", { sessionId: String(request.target || "") });
-        return browsePage();
-      case "session": {
-        if (request.actionId === "openWork") {
-          await context.host.openView("work", {
-            sessionId: String(state.sessionId || ""),
-            no: Number(request.target),
-          });
-        } else if (request.actionId === "composeHere") {
-          await context.host.openView("compose", { sessionId: String(state.sessionId || "") });
+        if (request.actionId === "openSession") {
+          await context.host.openView("session", { sessionId: String(request.target || "") });
+        } else if (request.actionId === "compose") {
+          await context.host.openView("compose", {});
+        } else if (request.actionId === "drafts") {
+          await context.host.openView("drafts");
         } else {
           throw new Error("INVALID_INPUT");
         }
+        return homePage();
+      case "session": {
         const session = sessionById(String(state.sessionId || ""));
-        return session ? sessionPage(session) : homePage();
-      }
-      case "work": {
-        if (request.actionId !== "composeHere") throw new Error("INVALID_INPUT");
-        await context.host.openView("compose", { sessionId: String(state.sessionId || "") });
-        const session = sessionById(String(state.sessionId || ""));
-        const work = session ? workByNo(session, Number(state.no)) : null;
-        return session && work ? workPage(session, work) : homePage();
+        if (request.actionId === "selectWork") {
+          if (!session) return homePage();
+          return sessionPage(session, Number(request.target) || 0);
+        }
+        if (request.actionId === "composeHere") {
+          await context.host.openView("compose", { sessionId: String(state.sessionId || "") });
+          return session ? sessionPage(session, Number(state.selectedNo) || 0) : homePage();
+        }
+        throw new Error("INVALID_INPUT");
       }
       case "compose":
         return handleComposeAction(request, context, input, state);

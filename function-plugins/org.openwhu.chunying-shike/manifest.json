@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "org.openwhu.chunying-shike",
   "name": "春英诗社社课",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 2,
   "entry": "main.js",
   "description": "春英诗社社课合集：阅览历期社课作品与点评，起草投稿并保存草稿，生成可复制的投稿文本。作品与点评数据随插件内嵌，草稿仅保存在本机。",
@@ -14,9 +14,7 @@
   "networkHosts": [],
   "views": [
     "home",
-    "browse",
     "session",
-    "work",
     "compose",
     "drafts"
   ],
@@ -29,9 +27,7 @@
       "viewId": "home",
       "allowedViews": [
         "home",
-        "browse",
         "session",
-        "work",
         "compose",
         "drafts"
       ],
