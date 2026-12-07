@@ -28,7 +28,7 @@ ICONS = {
 }
 COLORS = {"sky", "blue", "green", "amber", "purple", "pink", "slate"}
 PERMISSIONS = {"storage.self", "network.https", "schoolTimetable.read"}
-SLOTS = {"campusCard", "settingsRow"}
+SLOTS = {"campusCard"}
 FILES = {"manifest.json", "main.js", "LICENSE.txt", "README.md", "CHANGELOG.md"}
 LIMITS = {"manifest.json": 64 * 1024, "main.js": 2 * 1024 * 1024, "LICENSE.txt": 1024 * 1024}
 

@@ -43,7 +43,7 @@
 }
 ```
 
-- `slot` 只支持 `campusCard` 与 `settingsRow`。
+- `slot` 只支持 `campusCard`。
 - 图标只能使用宿主白名单：`timer/tune/home/list/forum/school/settings/book/calendar/star/code/cloud/chart/info`。
 - 颜色只能使用：`sky/blue/green/amber/purple/pink/slate`。
 - 权限只支持：`storage.self`、`network.https`、`schoolTimetable.read`。

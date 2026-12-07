@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "org.example.study-time",
   "name": "番茄钟",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "apiVersion": 1,
   "entry": "main.js",
   "description": "专注 25 分钟、休息 5 分钟。支持暂停续计、四轮长休息和每日专注记录。仅在本机保存。",
@@ -28,17 +28,6 @@
       ],
       "size": "small",
       "color": "sky"
-    },
-    {
-      "id": "settings",
-      "slot": "settingsRow",
-      "title": "番茄钟设置",
-      "icon": "tune",
-      "viewId": "preferences",
-      "allowedViews": [
-        "preferences"
-      ],
-      "group": "extensions"
     }
   ],
   "config": [
