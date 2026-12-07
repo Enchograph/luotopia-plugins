@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 dist/
 *.luoplugin
+
+# OpenWHU 资料仓库工作副本（约 4.2GB），仅本地使用，不进入插件仓库
+OpenWHU/

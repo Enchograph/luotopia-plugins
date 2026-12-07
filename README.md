@@ -23,6 +23,12 @@ Luotopia App 通过 GitHub 的 Git Tree API 读取当前分支，按 `function-p
 校验，并把不同平台的内容统一成 RSS 型 Feed/Item 供客户端查询。字段、平台与校验规则见
 [`inform-plugins/README.md`](inform-plugins/README.md)。
 
+## 本地资料镜像
+
+`OpenWHU/` 是 [openwhu/OpenWHU](https://github.com/openwhu/OpenWHU) 课程资料仓库的本地工作副本
+（约 4.2GB），仅供服务端学习资料镜像与元数据抽取使用，已加入 `.gitignore`，不随插件仓库分发。
+服务端同步来源仍是 OpenWHU 的 `courses-latest` release。
+
 ## 约定
 
 - 目录名必须等于 `manifest.json` 里的 `id`；`id` 必须是小写、以点或连字符分段的标识。
