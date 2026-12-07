@@ -1,8 +1,13 @@
 # 小红书信息源（10 个）
 
-按 2026-12-08 粉丝数前 10 的武大学生社团/组织账号生成。目录名必须是 `xiaohongshu`，与服务端 platform 一致。
+按 2026-12-08 粉丝数前 10 的武大学生社团/组织账号生成。
 
-服务端通过 JustOneAPI 的 `get-user-note-list/v4` 读取账号已发布笔记；首轮取最近两页并按发布时间截取最近 20 篇，之后按水位增量。`fetchIntervalMinutes` 统一设为 7 天，避免频繁调用付费接口。
+**本目录只作一次性抓取留档，不参与服务端社区同步。** 服务端不自动请求小红书，也不保存 JustOneAPI Token；`manual/` 和 `snapshots/` 都不会被 `inform-plugins/<platform>/<id>.json` 扫描规则读取。
+
+目录结构：
+
+- `manual/`：10 个账号的源定义，保留 `externalId` 等信息，供未来手动导入工具使用。
+- `snapshots/`：最近 20 篇的抓取结果。
 
 | 账号 | 小红书号 | 粉丝 | 用户 ID | 源 ID |
 | --- | --- | ---: | --- | --- |
@@ -19,10 +24,10 @@
 
 说明：
 
-- `externalId` 使用小红书内部用户 ID；也支持 `https://www.xiaohongshu.com/user/profile/<id>` 形式，服务端会归一化为用户 ID。
+- `externalId` 使用小红书内部用户 ID；也支持 `https://www.xiaohongshu.com/user/profile/<id>` 形式，未来手动导入工具可按需归一化。
 - 10 个账号均已抓取最近 20 篇（青年摄影协会历史笔记不足 20 篇，抓取其全部 17 篇）。
 - 列表接口只返回标题、封面、互动数和部分正文；没有正文时只展示标题与图片，不重复标题。
-- 不在 JSON 中写入任何 Token；JustOneAPI 凭证由服务端 `LUOTOPIA_INFO_XHS_JUSTONEAPI_TOKEN` 提供。
+- 不在 JSON 中写入任何 Token；服务端当前不读取本目录，也不需要 JustOneAPI 凭证。
 
 ## 抓取快照
 
