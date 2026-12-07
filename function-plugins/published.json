@@ -6,6 +6,7 @@
     "org.openwhu.campus-ledger": true,
     "org.openwhu.homework-list": true,
     "org.openwhu.meal-picker": true,
-    "org.openwhu.timetable-free-time": true
+    "org.openwhu.timetable-free-time": true,
+    "org.openwhu.chunying-shike": true
   }
 }
