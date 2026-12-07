@@ -1,7 +1,7 @@
 # luotopia-plugins
 
-Luotopia 的插件仓库。所有实际插件内容都放在本仓库里，没有目录文件、没有指针索引：
-**一个文件夹就是一份插件**。
+Luotopia 的插件与信息源仓库。所有实际内容都放在本仓库里，没有目录文件、没有指针索引：
+**一个文件夹就是一份插件，一个 JSON 就是一个信息源**。
 
 ```text
 function-plugins/
@@ -16,6 +16,12 @@ function-plugins/
 Luotopia App 通过 GitHub 的 Git Tree API 读取当前分支，按 `function-plugins/<manifest id>/`
 定位插件，安装时直接下载 `manifest.json`、`main.js`、`LICENSE.txt` 三个文件。
 宿主校验与本地导入完全一致；仓库本身不生成、也不维护任何 `catalog.json`。
+
+## 信息源定义（inform-plugins）
+
+`inform-plugins/` 存放社区信息源定义：一个 JSON 一个源，文件名等于 `id`。服务端定时同步、
+校验，并把不同平台的内容统一成 RSS 型 Feed/Item 供客户端查询。字段、平台与校验规则见
+[`inform-plugins/README.md`](inform-plugins/README.md)。
 
 ## 约定
 
