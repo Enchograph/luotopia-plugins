@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "org.openwhu.whu-news",
+  "version": "1.0.0",
+  "name": "武大新闻网 · 综合新闻",
+  "description": "武汉大学新闻网综合新闻",
+  "author": "openwhu",
+  "license": "MIT",
+  "platform": "whu_news",
+  "externalId": "https://news.whu.edu.cn/wdzx/zhxw.htm",
+  "fetchIntervalMinutes": 60,
+  "tags": ["校园", "新闻"],
+  "websiteUrl": "https://news.whu.edu.cn/",
+  "icon": "school"
+}
