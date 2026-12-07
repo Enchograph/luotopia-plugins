@@ -27,12 +27,11 @@ ICONS = {
     "book", "calendar", "star", "code", "cloud", "chart", "info",
 }
 COLORS = {"sky", "blue", "green", "amber", "purple", "pink", "slate"}
-PERMISSIONS = {"storage.self", "network.https", "schoolTimetable.read", "location.read"}
+PERMISSIONS = {"storage.self", "network.https", "schoolTimetable.read"}
+MODERN_PERMISSIONS = PERMISSIONS | {"location.read"}
 SLOTS = {"campusCard"}
 FILES = {"manifest.json", "main.js", "LICENSE.txt", "README.md", "CHANGELOG.md"}
 LIMITS = {"manifest.json": 64 * 1024, "main.js": 2 * 1024 * 1024, "LICENSE.txt": 1024 * 1024}
-PUBLISHED = PLUGINS / "published.json"
-PUBLISHED_LIMIT = 64 * 1024
 
 
 class Invalid(Exception):
@@ -130,7 +129,10 @@ def validate_manifest(manifest: dict, folder: str) -> None:
     require(set(manifest) == allowed, "manifest fields must be exactly " + ", ".join(sorted(allowed)))
     api_version = manifest["apiVersion"]
     require(
-        manifest["schemaVersion"] == 1 and api_version in (1, 2),
+        type(manifest["schemaVersion"]) is int
+        and manifest["schemaVersion"] == 1
+        and type(api_version) is int
+        and api_version in (1, 2),
         "unsupported schema/api version",
     )
     plugin_id = text(manifest["id"], 96, "id")
@@ -143,8 +145,12 @@ def validate_manifest(manifest: dict, folder: str) -> None:
     require(manifest["entry"] == "main.js", "entry must be main.js")
 
     permissions = string_list(manifest["permissions"], 4, "permissions")
-    require(set(permissions) <= PERMISSIONS, "unsupported permission")
-    require(api_version >= 2 or "location.read" not in permissions, "location.read requires apiVersion 2")
+    allowed_permissions = MODERN_PERMISSIONS if api_version >= 2 else PERMISSIONS
+    require(set(permissions) <= allowed_permissions, "unsupported permission")
+    require(
+        "location.read" not in permissions or api_version >= 2,
+        "location.read requires apiVersion 2",
+    )
     hosts = string_list(manifest["networkHosts"], 16, "networkHosts")
     require(not hosts or "network.https" in permissions, "networkHosts requires network.https")
     require(all(HOST_RE.fullmatch(host) is not None for host in hosts), "networkHosts must be exact domains")
@@ -192,44 +198,6 @@ def validate_manifest(manifest: dict, folder: str) -> None:
         validate_field(field, field["default"], where)
 
 
-def validate_published(folders: set[str]) -> dict[str, bool]:
-    """Check the optional distribution switch file at function-plugins/published.json.
-
-    A plugin mapped to false is treated as absent by the App market. Missing
-    file means every plugin is published.
-    """
-    if not PUBLISHED.is_file():
-        return {}
-    size = PUBLISHED.stat().st_size
-    require(size <= PUBLISHED_LIMIT, f"published.json exceeds {PUBLISHED_LIMIT} bytes")
-    try:
-        content = PUBLISHED.read_text(encoding="utf-8")
-    except UnicodeDecodeError as error:
-        fail(f"published.json is not UTF-8: {error}")
-    data = load_json(content)
-    require(
-        set(data) == {"schema", "plugins"},
-        "published.json fields must be exactly schema, plugins",
-    )
-    require(
-        type(data["schema"]) is int and data["schema"] == 1,
-        "published.json schema must be 1",
-    )
-    plugins = data["plugins"]
-    require(isinstance(plugins, dict), "published.json plugins must be an object")
-    for plugin_id, published in plugins.items():
-        require(
-            isinstance(plugin_id, str) and ID_RE.fullmatch(plugin_id) is not None,
-            f"published.json plugin id invalid: {plugin_id}",
-        )
-        require(
-            isinstance(published, bool),
-            f"published.json {plugin_id} must be boolean",
-        )
-        require(plugin_id in folders, f"published.json unknown plugin: {plugin_id}")
-    return plugins
-
-
 def validate_folder(folder: Path) -> dict:
     require(folder.is_dir(), f"{folder} is not a directory")
     require(ID_RE.fullmatch(folder.name) is not None, "folder name must be a lowercase plugin id")
@@ -271,14 +239,6 @@ def main() -> int:
         except Invalid as error:
             errors.append(f"{folder.name}: {error}")
             print(f"ERR {folder.name}: {error}", file=sys.stderr)
-    try:
-        published = validate_published({path.name for path in plugins})
-        hidden = sorted(name for name, value in published.items() if not value)
-        if hidden:
-            print(f"hidden (not distributed): {', '.join(hidden)}")
-    except Invalid as error:
-        errors.append(f"published.json: {error}")
-        print(f"ERR published.json: {error}", file=sys.stderr)
     if errors:
         print(f"\n{len(errors)} plugin(s) failed validation", file=sys.stderr)
         return 1

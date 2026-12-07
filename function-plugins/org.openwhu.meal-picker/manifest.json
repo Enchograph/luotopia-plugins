@@ -2,15 +2,26 @@
   "schemaVersion": 1,
   "id": "org.openwhu.meal-picker",
   "name": "今天吃什么",
-  "version": "1.1.0",
-  "apiVersion": 1,
+  "version": "2.0.0",
+  "apiVersion": 2,
   "entry": "main.js",
-  "description": "从 12 道模拟餐品起步，自由添加、修改和删除餐品，只从勾选名单抽一顿。预选保存在本机，无需联网。",
+  "description": "武大校园觅食地图：在真实地图上标出商家与你的位置，随机抽取今天吃什么，并按区域、类型筛选商家。商家信息为演示数据。",
   "author": "Luotopia",
   "license": "MIT",
-  "permissions": ["storage.self"],
+  "permissions": ["location.read"],
   "networkHosts": [],
-  "views": ["main"],
-  "contributions": [{"id":"menu","slot":"campusCard","title":"今天吃什么","icon":"star","viewId":"main","allowedViews":["main"],"size":"small","color":"amber"}],
+  "views": ["home", "list", "detail"],
+  "contributions": [
+    {
+      "id": "card",
+      "slot": "campusCard",
+      "title": "今天吃什么",
+      "icon": "star",
+      "viewId": "home",
+      "allowedViews": ["home", "list", "detail"],
+      "size": "small",
+      "color": "amber"
+    }
+  ],
   "config": []
 }
