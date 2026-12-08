@@ -2,21 +2,18 @@
   "schemaVersion": 1,
   "id": "org.openwhu.chunying-shike",
   "name": "春英诗社社课",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "apiVersion": 4,
   "entry": "main.js",
-  "description": "春英诗社社课合集：卷首按年份浏览历期社课，顶部可切换社课与存稿；目录与单篇页内切换，诗文采用衬线阅读排版与批注样式；投稿期次固定为 2026.12.12，稿笺展示本期主题与《生查子》格律要求，支持稿笺起草与一键复制。作品与点评数据随插件内嵌。",
+  "description": "春英诗社社课合集：卷首按年份浏览历期社课，顶部可切换社课与投稿；目录与单篇页内切换，诗文采用衬线阅读排版与批注样式；投稿期次固定为 2026.12.12，稿笺展示本期主题与《生查子》格律要求，支持生成与复制投稿文本。作品与点评数据随插件内嵌。",
   "author": "Luotopia",
   "license": "MIT",
-  "permissions": [
-    "storage.self"
-  ],
+  "permissions": [],
   "networkHosts": [],
   "views": [
     "home",
     "session",
-    "compose",
-    "drafts"
+    "compose"
   ],
   "contributions": [
     {
@@ -28,8 +25,7 @@
       "allowedViews": [
         "home",
         "session",
-        "compose",
-        "drafts"
+        "compose"
       ],
       "size": "small",
       "color": "pink"
