@@ -142,20 +142,6 @@ function homePage() {
         commentedCount(last) +
         " 条点评",
       style: "paper",
-      actions: [
-        {
-          id: "open-latest",
-          label: "展卷",
-          actionId: "openLatest",
-          style: "primary",
-        },
-        {
-          id: "compose",
-          label: "起草投稿",
-          actionId: "compose",
-          style: "secondary",
-        },
-      ],
     },
   ];
   for (const year of sessionYears()) {
@@ -755,10 +741,6 @@ globalThis.luotopiaPlugin = {
         if (request.actionId === "openSession") {
           await context.host.openView("session", {
             sessionId: String(request.target || ""),
-          });
-        } else if (request.actionId === "openLatest") {
-          await context.host.openView("session", {
-            sessionId: latestSession().id,
           });
         } else if (request.actionId === "compose") {
           await context.host.openView("compose", {});

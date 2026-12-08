@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "org.openwhu.chunying-shike",
   "name": "春英诗社社课",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "apiVersion": 4,
   "entry": "main.js",
   "description": "春英诗社社课合集：卷首按年份浏览历期社课，顶部可切换社课与存稿；目录与单篇页内切换，诗文采用衬线阅读排版与批注样式；支持稿笺起草与一键复制。作品与点评数据随插件内嵌。",
