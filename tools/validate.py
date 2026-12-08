@@ -124,17 +124,21 @@ def validate_manifest(manifest: dict, folder: str) -> None:
     allowed = {
         "schemaVersion", "apiVersion", "id", "name", "version", "entry",
         "description", "author", "license", "permissions", "networkHosts",
-        "views", "contributions", "config",
+        "views", "contributions", "config", "aiTools",
     }
-    require(set(manifest) == allowed, "manifest fields must be exactly " + ", ".join(sorted(allowed)))
+    require(set(manifest) <= allowed, "manifest fields must be known: " + ", ".join(sorted(allowed)))
+    require(set(manifest) >= allowed - {"aiTools"}, "manifest is missing required fields")
     api_version = manifest["apiVersion"]
     require(
         type(manifest["schemaVersion"]) is int
         and manifest["schemaVersion"] == 1
         and type(api_version) is int
-        and api_version in (1, 2),
+        and api_version in (1, 2, 3, 4),
         "unsupported schema/api version",
     )
+    if "aiTools" in manifest:
+        require(api_version >= 3, "aiTools requires apiVersion 3")
+        require(isinstance(manifest["aiTools"], list) and len(manifest["aiTools"]) <= 16, "aiTools must be 0..16 entries")
     plugin_id = text(manifest["id"], 96, "id")
     require(ID_RE.fullmatch(plugin_id) is not None, "id format invalid")
     require(not plugin_id.startswith("luotopia."), "luotopia.* IDs are reserved for the app")

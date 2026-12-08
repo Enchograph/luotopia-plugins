@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "org.openwhu.meal-picker",
   "name": "今天吃什么",
-  "version": "2.2.0",
-  "apiVersion": 2,
+  "version": "3.0.0",
+  "apiVersion": 4,
   "entry": "main.js",
-  "description": "武大周边真实商家地图：载入 505 家来自百度地图与 OpenStreetMap 的餐饮点位，含真实评分、价格与商家图片；在真实地图上标出商家与你的位置，随机抽取今天吃什么，并按区域、类型筛选。",
+  "description": "武大周边真实商家：首页抽一张「今日饭签」，按距离优先随机决定；支持按区域与类型筛选、地图浏览与商家详情。内置 505 家来自百度地图与 OpenStreetMap 的餐饮点位。",
   "author": "Luotopia",
   "license": "MIT",
   "permissions": [
@@ -18,6 +18,7 @@
   "views": [
     "home",
     "list",
+    "map",
     "detail"
   ],
   "contributions": [
@@ -30,6 +31,7 @@
       "allowedViews": [
         "home",
         "list",
+        "map",
         "detail"
       ],
       "size": "small",
