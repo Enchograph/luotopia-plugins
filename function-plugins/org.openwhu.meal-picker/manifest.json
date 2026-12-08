@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "org.openwhu.meal-picker",
   "name": "今天吃什么",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "apiVersion": 4,
   "entry": "main.js",
   "description": "武大周边真实商家：首页抽一张「今日饭签」，附附近地图与按距离排序的实拍列表；顶部可切换抽签、商家与地图。内置 505 家来自百度地图与 OpenStreetMap 的餐饮点位。",

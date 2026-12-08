@@ -278,32 +278,17 @@ function merchantItem(merchant, user, includeFacets = true) {
 }
 
 /**
- * 首页附近地图：只放附近几家与当前位置，避免 505 个标记压垮首屏。
+ * 首页全量地图：展示所有商家与当前位置，不加载标记图片，保证首屏速度。
  * @param {MealState} state
- * @param {Merchant|null} chosen
- * @param {Merchant[]} nearby
  */
-function nearbyMap(state, chosen, nearby) {
-  const markers = nearby.map((merchant) => {
-    const marker = {
-      id: merchant.id,
-      position: {lat: merchant.lat, lng: merchant.lng},
-      title: truncate(merchant.name, 64),
-      actionId: "openMerchant",
-    };
-    if (merchant.image) marker.image = merchant.image;
-    return marker;
-  });
-  if (chosen && !nearby.some((merchant) => merchant.id === chosen.id)) {
-    const marker = {
-      id: chosen.id,
-      position: {lat: chosen.lat, lng: chosen.lng},
-      title: truncate(chosen.name, 64),
-      actionId: "openMerchant",
-    };
-    if (chosen.image) marker.image = chosen.image;
-    markers.push(marker);
-  }
+function nearbyMap(state) {
+  const markers = MERCHANTS.map((merchant) => ({
+    id: merchant.id,
+    position: {lat: merchant.lat, lng: merchant.lng},
+    title: truncate(merchant.name, 64),
+    color: AREA_COLORS[merchant.area],
+    actionId: "openMerchant",
+  }));
   if (state.user) {
     markers.push({
       id: "current-position",
@@ -312,21 +297,14 @@ function nearbyMap(state, chosen, nearby) {
       kind: "user",
     });
   }
-  const center = state.user || WHU_CENTER;
-  /** @type {any} */
-  const map = {
+  return {
     type: "map",
     id: "nearby-map",
-    center: {lat: center.lat, lng: center.lng},
-    zoom: 15.2,
+    center: {lat: WHU_CENTER.lat, lng: WHU_CENTER.lng},
+    zoom: 14.4,
     height: 180,
     markers,
   };
-  if (chosen) {
-    map.focus = chosen.id;
-    map.callout = calloutFor(chosen, state.user);
-  }
-  return map;
 }
 
 /**
@@ -407,9 +385,9 @@ function homeResult(state) {
     type: "section",
     id: "map-title",
     title: "附近地图",
-    trailing: state.user ? "点标记看详情" : "武大周边",
+    trailing: MERCHANTS.length + " 家 · 点标记看详情",
   });
-  nodes.push(nearbyMap(state, chosen, nearby));
+  nodes.push(nearbyMap(state));
   nodes.push({
     type: "section",
     id: "nearby-title",
@@ -441,16 +419,13 @@ function homeResult(state) {
 
 /** @param {MealState} state @param {string|null} focusId @returns {Result} */
 function mapResult(state, focusId) {
-  const markers = MERCHANTS.map((merchant) => {
-    const marker = {
-      id: merchant.id,
-      position: {lat: merchant.lat, lng: merchant.lng},
-      title: truncate(merchant.name, 64),
-      actionId: "openMerchant",
-    };
-    if (merchant.image) marker.image = merchant.image;
-    return marker;
-  });
+  const markers = MERCHANTS.map((merchant) => ({
+    id: merchant.id,
+    position: {lat: merchant.lat, lng: merchant.lng},
+    title: truncate(merchant.name, 64),
+    color: AREA_COLORS[merchant.area],
+    actionId: "openMerchant",
+  }));
   if (state.user) {
     markers.push({
       id: "current-position",
