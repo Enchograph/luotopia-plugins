@@ -17,6 +17,13 @@ Luotopia App 通过 GitHub 的 Git Tree API 读取当前分支，按 `function-p
 定位插件，安装时直接下载 `manifest.json`、`main.js`、`LICENSE.txt` 三个文件。
 宿主校验与本地导入完全一致；仓库本身不生成、也不维护任何 `catalog.json`。
 
+## 官方插件元数据（official-plugins.json）
+
+`official-plugins.json` 记录随 App 内置的官方插件元数据（原生模块与内置 JS 插件）：
+`id`、名称、描述、版本、图标、颜色、类型与原生路由。运行时仍以 App 内置定义与
+`function-plugins/` 中的安装包为准；该文件用于对外发布官方插件目录，补齐
+`function-plugins/` 中没有对应安装包的官方插件。
+
 ## 信息源定义（inform-plugins）
 
 `inform-plugins/` 存放社区信息源定义：按 `<platform>/` 分渠道，一个 JSON 一个源，文件名等于 `id`。服务端定时同步、

@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGINS = ROOT / "function-plugins"
+OFFICIAL = ROOT / "official-plugins.json"
 
 ID_RE = re.compile(r"^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+$")
 LOCAL_ID_RE = re.compile(r"^[a-z][a-z0-9_-]{0,47}$")
@@ -227,6 +228,38 @@ def validate_folder(folder: Path) -> dict:
     return manifest
 
 
+def validate_official(path: Path) -> int:
+    if not path.exists():
+        return 0
+    document = load_json(path.read_text(encoding="utf-8"))
+    require(isinstance(document, dict), "official metadata must be an object")
+    require(document.get("schema") == 1, "unsupported official schema")
+    plugins = document.get("plugins")
+    require(isinstance(plugins, list) and plugins, "official plugins must be a non-empty list")
+    seen = set()
+    for index, entry in enumerate(plugins):
+        where = f"official[{index}]"
+        require(isinstance(entry, dict), f"{where} must be an object")
+        require(
+            set(entry) <= {"id", "name", "description", "version", "icon", "color", "kind", "route"},
+            f"{where} has unknown fields",
+        )
+        plugin_id = text(entry.get("id"), 96, f"{where}.id")
+        require(ID_RE.fullmatch(plugin_id) is not None and plugin_id not in seen, f"{where}.id invalid or duplicate")
+        seen.add(plugin_id)
+        text(entry.get("name"), 64, f"{where}.name")
+        text(entry.get("description"), 500, f"{where}.description")
+        version = entry.get("version")
+        require(version == "内置" or (isinstance(version, str) and VERSION_RE.fullmatch(version)), f"{where}.version invalid")
+        require(entry.get("icon") in ICONS, f"{where}.icon invalid")
+        require(entry.get("color") in COLORS, f"{where}.color invalid")
+        require(entry.get("kind") in {"native", "bundled"}, f"{where}.kind invalid")
+        if "route" in entry:
+            require(isinstance(entry["route"], str) and entry["route"].startswith("/"), f"{where}.route invalid")
+    print(f"ok  official-plugins  {len(plugins)} entries")
+    return len(plugins)
+
+
 def main() -> int:
     if not PLUGINS.is_dir():
         print(f"missing directory: {PLUGINS}", file=sys.stderr)
@@ -243,6 +276,11 @@ def main() -> int:
         except Invalid as error:
             errors.append(f"{folder.name}: {error}")
             print(f"ERR {folder.name}: {error}", file=sys.stderr)
+    try:
+        validate_official(OFFICIAL)
+    except Invalid as error:
+        errors.append(f"official-plugins.json: {error}")
+        print(f"ERR official-plugins.json: {error}", file=sys.stderr)
     if errors:
         print(f"\n{len(errors)} plugin(s) failed validation", file=sys.stderr)
         return 1

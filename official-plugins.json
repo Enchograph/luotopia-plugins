@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "generatedFrom": "luotopia-app/lib/features/plugins/domain/builtin_plugins.dart",
+  "plugins": [
+    {
+      "id": "luotopia.campus-info",
+      "name": "校园天气与通知",
+      "description": "校园天气、通知与常用快捷入口",
+      "version": "内置",
+      "icon": "cloud",
+      "color": "sky",
+      "kind": "native"
+    },
+    {
+      "id": "luotopia.timetable",
+      "name": "课程表",
+      "description": "周课表、午休行、批量排课与教务导入导出",
+      "version": "内置",
+      "icon": "calendar",
+      "color": "sky",
+      "kind": "native",
+      "route": "/campus/timetable"
+    },
+    {
+      "id": "luotopia.seat-reservation",
+      "name": "自习预约",
+      "description": "图书馆自习座位预约",
+      "version": "内置",
+      "icon": "timer",
+      "color": "blue",
+      "kind": "native",
+      "route": "/campus/seat-reservation"
+    },
+    {
+      "id": "luotopia.library",
+      "name": "图书借阅",
+      "description": "本机手动借阅台账，按当地日期查看临期、逾期并保留归还历史；未连接学校图书馆。",
+      "version": "1.3.0",
+      "icon": "book",
+      "color": "sky",
+      "kind": "bundled"
+    },
+    {
+      "id": "luotopia.sports-reservation",
+      "name": "运动场馆",
+      "description": "场馆预约、订单与规则",
+      "version": "内置",
+      "icon": "star",
+      "color": "green",
+      "kind": "native",
+      "route": "/campus/sports-reservation"
+    },
+    {
+      "id": "luotopia.luojia-ecard",
+      "name": "珞珈E卡",
+      "description": "校园卡余额、流水与付款码",
+      "version": "内置",
+      "icon": "star",
+      "color": "pink",
+      "kind": "native",
+      "route": "/campus/luojia-ecard"
+    },
+    {
+      "id": "luotopia.ecard-payment-code",
+      "name": "E卡付款码",
+      "description": "出示校园卡付款码",
+      "version": "内置",
+      "icon": "code",
+      "color": "slate",
+      "kind": "native",
+      "route": "/campus/ecard-payment-code"
+    },
+    {
+      "id": "luotopia.score",
+      "name": "成绩",
+      "description": "成绩查询与统计",
+      "version": "内置",
+      "icon": "chart",
+      "color": "green",
+      "kind": "native",
+      "route": "/campus/score"
+    },
+    {
+      "id": "luotopia.empty-classroom",
+      "name": "空闲教室",
+      "description": "按时间查找空闲教室",
+      "version": "内置",
+      "icon": "timer",
+      "color": "blue",
+      "kind": "native",
+      "route": "/campus/empty-classroom"
+    },
+    {
+      "id": "luotopia.audit-course",
+      "name": "蹭课",
+      "description": "按星期、节次、课程和教师查找可旁听的排课候选，使用仓库内 2025–2026 学年第 3 学期历史快照，非实时课表。",
+      "version": "1.3.0",
+      "icon": "school",
+      "color": "sky",
+      "kind": "bundled"
+    },
+    {
+      "id": "luotopia.all-school-timetable",
+      "name": "全校课表",
+      "description": "全校课程检索与详情",
+      "version": "内置",
+      "icon": "list",
+      "color": "sky",
+      "kind": "native",
+      "route": "/campus/all-school-timetable"
+    },
+    {
+      "id": "luotopia.grading",
+      "name": "课程给分",
+      "description": "按课程查看个人成绩样本量、均值及五档成绩分布，可移除录错记录。",
+      "version": "1.3.0",
+      "icon": "chart",
+      "color": "sky",
+      "kind": "bundled"
+    },
+    {
+      "id": "luotopia.course-review",
+      "name": "课程评价",
+      "description": "课程评价与点评",
+      "version": "内置",
+      "icon": "forum",
+      "color": "pink",
+      "kind": "native",
+      "route": "/campus/course-review"
+    },
+    {
+      "id": "luotopia.study-materials",
+      "name": "学习资料共享",
+      "description": "课程资料浏览与下载",
+      "version": "内置",
+      "icon": "cloud",
+      "color": "purple",
+      "kind": "native",
+      "route": "/campus/study-materials"
+    },
+    {
+      "id": "luotopia.info-source",
+      "name": "信息",
+      "description": "聚合信息时间线与来源管理",
+      "version": "内置",
+      "icon": "info",
+      "color": "slate",
+      "kind": "native",
+      "route": "/info"
+    }
+  ]
+}
