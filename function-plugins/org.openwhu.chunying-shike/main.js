@@ -20,6 +20,7 @@ const VIEW_TABS = [
 
 /** @param {string} id @returns {Session|null} */
 function sessionById(id) {
+  if (id === NEXT_SESSION.id) return NEXT_SESSION;
   for (const session of SESSIONS) {
     if (session.id === id) return session;
   }
@@ -52,6 +53,22 @@ function neighborNo(session, currentNo, delta) {
 function latestSession() {
   return SESSIONS[SESSIONS.length - 1];
 }
+
+/** 本期社课投稿目标：尚未收录作品，投稿期次固定为 2026.12.12。 */
+const NEXT_SESSION = {
+  id: "2026-12-12",
+  label: "2026.12.12",
+  note: "社课",
+  theme: "野生狗奶（永恒）",
+  genre: "生查子",
+  pattern:
+    "中仄仄平平，中仄平平仄（韵）。中仄仄平平，中仄平平仄（韵）。\n" +
+    "中仄仄平平，中仄平平仄（韵）。中仄仄平平，中仄平平仄（韵）。",
+  notes:
+    "一变体两阙首句均改为“中平中仄平”；另一变体上阙首句改为“中平中仄平”，" +
+    "下阕首句改为“仄中平，平中仄（韵）”。主要采唐宋词格律，第三体参考孙光宪、" +
+    "牛希济等作，生查子变体颇多，这边主要采此三种供大家写作。",
+};
 
 /** @param {unknown} value @param {number} max */
 function trimText(value, max) {
@@ -279,7 +296,7 @@ function sessionPage(session, selectedNo) {
     });
     buttons.push({
       id: "composeHere",
-      label: "投稿到这一期",
+      label: "去投稿",
       actionId: "composeHere",
       style: "ghost",
     });
@@ -325,7 +342,7 @@ function sessionPage(session, selectedNo) {
       buttons: [
         {
           id: "composeHere",
-          label: "投稿到这一期",
+          label: "去投稿",
           actionId: "composeHere",
           style: "secondary",
         },
@@ -350,6 +367,7 @@ function sessionPage(session, selectedNo) {
  * @param {{message?:string,shareText?:string,draftId?:string}} extra
  */
 function composePage(session, draft, extra) {
+  const target = NEXT_SESSION;
   const nodes = [
     {
       type: "text",
@@ -362,23 +380,56 @@ function composePage(session, draft, extra) {
       id: "hint",
       style: "caption",
       tone: "muted",
-      text: "按社课格式起草：标题、署名、正文。格律、韵部与投稿时间请以当期社课通知为准。",
+      text:
+        "本期投稿：" + target.label + " · " + target.theme + " · " +
+        target.genre + "。按社课格式起草，保存后可生成投稿文本。",
+    },
+    {
+      type: "section",
+      id: "brief-label",
+      title: "本期社课要求",
+      trailing: target.label,
+    },
+    {
+      type: "card",
+      id: "brief",
+      children: [
+        {
+          type: "text",
+          id: "brief-theme",
+          text: "参考主题：" + target.theme,
+        },
+        {
+          type: "text",
+          id: "brief-genre",
+          text: "参考体裁：" + target.genre,
+        },
+        {
+          type: "text",
+          id: "brief-pattern",
+          style: "serif",
+          selectable: true,
+          text: target.pattern,
+        },
+        {
+          type: "text",
+          id: "brief-note",
+          style: "caption",
+          tone: "muted",
+          text: "注：" + target.notes,
+        },
+      ],
     },
     {
       type: "card",
       id: "form",
       children: [
         {
-          type: "select",
-          id: "session",
-          label: "投稿期次",
-          value: session.id,
-          options: SESSIONS.slice()
-            .reverse()
-            .map((item) => ({
-              value: item.id,
-              label: item.label + (item.note ? " · " + item.note : ""),
-            })),
+          type: "text",
+          id: "sessionFixed",
+          style: "caption",
+          tone: "muted",
+          text: "投稿期次：" + target.label,
         },
         {
           type: "input",
@@ -462,7 +513,7 @@ function composePage(session, draft, extra) {
   }
   return {
     state: {
-      sessionId: session.id,
+      sessionId: target.id,
       title: draft.title,
       penName: draft.penName,
       body: draft.body,
@@ -497,7 +548,7 @@ async function composeFromState(ctx, preferredId, state) {
     drafts = await loadDrafts(ctx);
   } catch (_) {
     return composePage(
-      sessionById(preferredId) || latestSession(),
+      NEXT_SESSION,
       {
         title: state.title || "",
         penName: state.penName || "",
@@ -507,10 +558,7 @@ async function composeFromState(ctx, preferredId, state) {
     );
   }
   const draftRecord = state.draftId ? drafts.find((item) => item.id === state.draftId) : null;
-  const session =
-    sessionById(draftRecord ? draftRecord.sessionId : preferredId) ||
-    sessionById(state.sessionId || "") ||
-    latestSession();
+  const session = NEXT_SESSION;
   const configPen = trimText(ctx.config && ctx.config.penName, 32);
   const draft = {
     title: state.title !== undefined ? state.title : draftRecord ? draftRecord.title : "",
@@ -776,7 +824,7 @@ globalThis.luotopiaPlugin = {
         }
         if (request.actionId === "composeHere") {
           await context.host.openView("compose", {
-            sessionId: String(state.sessionId || ""),
+            sessionId: NEXT_SESSION.id,
           });
           return session
             ? sessionPage(session, Number(state.selectedNo) || 0)
@@ -801,7 +849,7 @@ globalThis.luotopiaPlugin = {
  * @param {Record<string, unknown>} state
  */
 async function handleComposeAction(request, context, input, state) {
-  const session = sessionById(trimText(input.session, 64)) || latestSession();
+  const session = NEXT_SESSION;
   const title = trimText(input.title, 40);
   const penName = trimText(input.penName, 32);
   const body = typeof input.body === "string" ? input.body.replace(/\s+$/, "") : "";
