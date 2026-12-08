@@ -14,6 +14,11 @@ const MAX_USER_DISTANCE_METERS = 30000;
 const NEARBY_LIMIT = 5;
 const PICK_RADIUS_METERS = 800;
 const DATA_NOTE = "商家数据与图片来自百度地图与 OpenStreetMap（演示用途）";
+const VIEW_TABS = [
+  {label: "抽签", viewId: "home"},
+  {label: "商家", viewId: "list"},
+  {label: "地图", viewId: "map"},
+];
 const AREA_ORDER = ["文理学部", "工学部", "信息学部", "医学部", "周边"];
 const KIND_ORDER = ["中餐", "快餐", "面食", "小吃", "饮品", "甜品", "火锅", "烧烤", "酒吧", "其他"];
 const AREA_COLORS = {
@@ -273,6 +278,58 @@ function merchantItem(merchant, user, includeFacets = true) {
 }
 
 /**
+ * 首页附近地图：只放附近几家与当前位置，避免 505 个标记压垮首屏。
+ * @param {MealState} state
+ * @param {Merchant|null} chosen
+ * @param {Merchant[]} nearby
+ */
+function nearbyMap(state, chosen, nearby) {
+  const markers = nearby.map((merchant) => {
+    const marker = {
+      id: merchant.id,
+      position: {lat: merchant.lat, lng: merchant.lng},
+      title: truncate(merchant.name, 64),
+      actionId: "openMerchant",
+    };
+    if (merchant.image) marker.image = merchant.image;
+    return marker;
+  });
+  if (chosen && !nearby.some((merchant) => merchant.id === chosen.id)) {
+    const marker = {
+      id: chosen.id,
+      position: {lat: chosen.lat, lng: chosen.lng},
+      title: truncate(chosen.name, 64),
+      actionId: "openMerchant",
+    };
+    if (chosen.image) marker.image = chosen.image;
+    markers.push(marker);
+  }
+  if (state.user) {
+    markers.push({
+      id: "current-position",
+      position: {lat: state.user.lat, lng: state.user.lng},
+      title: "我的位置",
+      kind: "user",
+    });
+  }
+  const center = state.user || WHU_CENTER;
+  /** @type {any} */
+  const map = {
+    type: "map",
+    id: "nearby-map",
+    center: {lat: center.lat, lng: center.lng},
+    zoom: 15.2,
+    height: 180,
+    markers,
+  };
+  if (chosen) {
+    map.focus = chosen.id;
+    map.callout = calloutFor(chosen, state.user);
+  }
+  return map;
+}
+
+/**
  * @param {MealState} state
  * @returns {Result}
  */
@@ -345,6 +402,14 @@ function homeResult(state) {
       ],
     });
   }
+  const nearby = nearbyMerchants(state.user);
+  nodes.push({
+    type: "section",
+    id: "map-title",
+    title: "附近地图",
+    trailing: state.user ? "点标记看详情" : "武大周边",
+  });
+  nodes.push(nearbyMap(state, chosen, nearby));
   nodes.push({
     type: "section",
     id: "nearby-title",
@@ -358,27 +423,9 @@ function homeResult(state) {
     variant: "photo",
     imageSize: 64,
     emptyText: "附近还没有收录商家",
-    items: nearbyMerchants(state.user).map((merchant) =>
+    items: nearby.map((merchant) =>
       merchantItem(merchant, state.user, false),
     ),
-  });
-  nodes.push({
-    type: "actions",
-    id: "home-actions",
-    buttons: [
-      {
-        id: "open-list",
-        label: "全部商家",
-        actionId: "openList",
-        style: "secondary",
-      },
-      {
-        id: "open-map",
-        label: "地图",
-        actionId: "openMap",
-        style: "secondary",
-      },
-    ],
   });
   return {
     state,
@@ -386,6 +433,7 @@ function homeResult(state) {
       title: "今天吃什么",
       appearance: "ember",
       entrance: "fade",
+      tabs: VIEW_TABS,
       nodes,
     },
   };
@@ -431,10 +479,11 @@ function mapResult(state, focusId) {
   return {
     state,
     view: {
-      title: "地图",
+      title: "今天吃什么",
       layout: "fill",
       appearance: "ember",
       entrance: "fade",
+      tabs: VIEW_TABS,
       nodes: [
         map,
         {
@@ -446,12 +495,6 @@ function mapResult(state, focusId) {
               label: "帮我选",
               actionId: "drawHere",
               style: "primary",
-            },
-            {
-              id: "open-list",
-              label: "商家列表",
-              actionId: "openList",
-              style: "secondary",
             },
           ],
         },
@@ -466,10 +509,11 @@ async function renderList(context) {
   return {
     state: null,
     view: {
-      title: "商家列表",
+      title: "今天吃什么",
       layout: "fill",
       appearance: "ember",
       entrance: "fade",
+      tabs: VIEW_TABS,
       nodes: [
         {
           type: "catalog",
