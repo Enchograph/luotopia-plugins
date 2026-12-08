@@ -3,7 +3,7 @@
 武大周边真实商家：载入 505 家来自百度地图与 OpenStreetMap 的餐饮点位，含真实评分、价格与商家图片；首页抽一张「今日饭签」，按距离优先随机决定，并可浏览商家列表、地图与详情。
 
 - 插件 ID：`org.openwhu.meal-picker`
-- 版本：`3.2.0`
+- 版本：`3.2.1`
 - 作者：Luotopia
 - 许可证：MIT
 - 接口版本：SPI v4（需要支持 `apiVersion: 4` 的 Luotopia App）

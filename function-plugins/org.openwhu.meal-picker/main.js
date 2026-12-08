@@ -19,6 +19,8 @@ const VIEW_TABS = [
   {label: "商家", viewId: "list"},
   {label: "地图", viewId: "map"},
 ];
+/** 跨视图记住上次抽中的店，标签切换后地图仍能聚焦飞行。 */
+let lastPick = null;
 const AREA_ORDER = ["文理学部", "工学部", "信息学部", "医学部", "周边"];
 const KIND_ORDER = ["中餐", "快餐", "面食", "小吃", "饮品", "甜品", "火锅", "烧烤", "酒吧", "其他"];
 const AREA_COLORS = {
@@ -281,7 +283,7 @@ function merchantItem(merchant, user, includeFacets = true) {
  * 首页全量地图：展示所有商家与当前位置，不加载标记图片，保证首屏速度。
  * @param {MealState} state
  */
-function nearbyMap(state) {
+function nearbyMap(state, chosen) {
   const markers = MERCHANTS.map((merchant) => ({
     id: merchant.id,
     position: {lat: merchant.lat, lng: merchant.lng},
@@ -297,7 +299,8 @@ function nearbyMap(state) {
       kind: "user",
     });
   }
-  return {
+  /** @type {any} */
+  const map = {
     type: "map",
     id: "nearby-map",
     center: {lat: WHU_CENTER.lat, lng: WHU_CENTER.lng},
@@ -305,6 +308,11 @@ function nearbyMap(state) {
     height: 180,
     markers,
   };
+  if (chosen) {
+    map.focus = chosen.id;
+    map.callout = calloutFor(chosen, state.user);
+  }
+  return map;
 }
 
 /**
@@ -313,6 +321,7 @@ function nearbyMap(state) {
  */
 function homeResult(state) {
   const chosen = state.lastId ? merchantById(state.lastId) : null;
+  if (chosen) lastPick = chosen.id;
   const nodes = [];
   if (chosen) {
     /** @type {any} */
@@ -387,7 +396,7 @@ function homeResult(state) {
     title: "附近地图",
     trailing: MERCHANTS.length + " 家 · 点标记看详情",
   });
-  nodes.push(nearbyMap(state));
+  nodes.push(nearbyMap(state, chosen));
   nodes.push({
     type: "section",
     id: "nearby-title",
@@ -446,7 +455,9 @@ function mapResult(state, focusId) {
     ? merchantById(focusId)
     : state.lastId
       ? merchantById(state.lastId)
-      : null;
+      : lastPick
+        ? merchantById(lastPick)
+        : null;
   if (target) {
     map.focus = target.id;
     map.callout = calloutFor(target, state.user);
@@ -727,7 +738,7 @@ globalThis.luotopiaPlugin = {
       const user = await readUser(context);
       return homeResult({
         user,
-        lastId: focus || state.lastId,
+        lastId: focus || state.lastId || lastPick,
       });
     }
     if (context.viewId === "map") {
@@ -741,7 +752,7 @@ globalThis.luotopiaPlugin = {
         typeof raw.focus === "string" && merchantById(raw.focus)
           ? raw.focus
           : null;
-      return mapResult({user, lastId: focus || state.lastId}, focus);
+      return mapResult({user, lastId: focus || state.lastId || lastPick}, focus);
     }
     if (context.viewId === "list") return renderList(context);
     if (context.viewId === "detail") return renderDetail(request, context);
@@ -785,6 +796,7 @@ globalThis.luotopiaPlugin = {
     if (context.viewId === "map") {
       if (action === "drawHere") {
         const chosen = drawMerchant(state.lastId, state.user);
+        lastPick = chosen.id;
         await context.host.openView("home", {focus: chosen.id});
         return mapResult({user: state.user, lastId: chosen.id}, chosen.id);
       }
@@ -829,6 +841,7 @@ globalThis.luotopiaPlugin = {
       if (action === "redraw") {
         const user = await readUser(context);
         const chosen = drawMerchant(merchant.id, user);
+        lastPick = chosen.id;
         await context.host.openView("home", {focus: chosen.id});
         return detailResult(merchant, user);
       }
